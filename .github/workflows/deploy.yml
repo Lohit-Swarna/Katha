@@ -1,0 +1,91 @@
+name: Deploy
+# One Pages site holds production (main) at /katha/ and staging (the staging branch, or main) at /katha/staging/.
+on:
+  push:
+    branches: [main, staging]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+  build:
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: main, path: production, persist-credentials: false }
+      - name: Find the staging branch, or fall back to main
+        id: staging
+        env: { REPO_URL: "${{ github.server_url }}/${{ github.repository }}" }
+        run: |
+          ref=main
+          if [ -n "$(git ls-remote --heads "$REPO_URL" refs/heads/staging)" ]; then ref=staging; fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: "${{ steps.staging.outputs.ref }}", path: staging, persist-credentials: false }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with: { package_json_file: production/package.json }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version-file: production/.nvmrc }
+      - name: Work out the address from the repository name (Pages paths are case-sensitive)
+        env: { REPO: "${{ github.event.repository.name }}" }
+        run: echo "BASE=/$REPO/" >> "$GITHUB_ENV"
+      - name: Build production
+        working-directory: production
+        run: pnpm install --frozen-lockfile && pnpm build
+        env: { BASE_PATH: "${{ env.BASE }}" }
+      - name: Build staging
+        working-directory: staging
+        run: pnpm install --frozen-lockfile && pnpm build
+        env: { BASE_PATH: "${{ env.BASE }}staging/", DEPLOY_ENV: staging }
+      - name: Put both into one site
+        run: |
+          mkdir site
+          cp -r production/dist/. site/
+          mkdir site/staging
+          cp -r staging/dist/. site/staging/
+          rm site/staging/404.html
+      - name: Check the size against the GitHub Pages limit
+        run: node production/scripts/check-size.ts site
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with: { path: site }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+  live-check:
+    # Loads the live pages in a real browser: styles, fonts and files under the address, no 404s or console
+    # errors, phone width, and a refresh of an inner page.
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: main, persist-credentials: false }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Wait for the new pages to be served
+        env: { OWNER: "${{ github.repository_owner }}", REPO: "${{ github.event.repository.name }}" }
+        run: |
+          url="https://${OWNER,,}.github.io/$REPO/"
+          echo "LIVE_URL=$url" >> "$GITHUB_ENV"
+          for i in $(seq 1 30); do curl -sf "$url" > /dev/null && break; sleep 10; done
+      - run: pnpm e2e e2e/site.spec.ts
