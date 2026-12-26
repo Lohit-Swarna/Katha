@@ -3,13 +3,14 @@ import { BookIcon, CheckIcon, ChevronLeftIcon, HeadphonesIcon } from '../icons.t
 import type { SiteBook } from '../lib/content/site.ts'
 import { chapterMinutes, chapterStatus, pickContinue, progressKey } from '../lib/progress/progress.ts'
 import { useProgress } from '../progress-store.ts'
-import { t } from '../strings.ts'
+import { useT } from '../strings.ts'
 import { Cover } from './Cover.tsx'
 import { Page } from './Layout.tsx'
 import { NotFound } from './NotFound.tsx'
 import { ProgressBar } from './Progress.tsx'
 
 export function BookPage({ books }: { books: SiteBook[] }) {
+  const t = useT()
   const { slug } = useParams()
   const book = books.find((b) => b.slug === slug)
   const { records } = useProgress()
@@ -25,9 +26,9 @@ export function BookPage({ books }: { books: SiteBook[] }) {
         <div className="mt-3 flex flex-col gap-6 sm:flex-row sm:items-end">
           <Cover book={book} className="w-36 shrink-0 rounded-[18px] shadow-float sm:w-48" />
           <div className="min-w-0">
-            <h1 className="text-[2.6rem] leading-tight">{book.title}</h1>
+            <h1 lang={book.language} className="text-[2.6rem] leading-tight">{book.title}</h1>
             <p className="mt-1 text-xl text-quiet">{book.author}<span aria-hidden="true" className="mx-2">·</span>{t.home.chapterCount(book.chapters.length)}</p>
-            {book.description && <p className="mt-3 line-clamp-2 text-xl leading-relaxed">{book.description}</p>}
+            {book.description && <p lang={book.language} className="mt-3 line-clamp-2 text-xl leading-relaxed">{book.description}</p>}
             {next && (
               <Link to={`/book/${book.slug}/${next.chapter.file}/`} className="button-main mt-5 max-w-full">
                 {next.record?.positionMs != null ? <HeadphonesIcon /> : <BookIcon />}
@@ -49,7 +50,7 @@ export function BookPage({ books }: { books: SiteBook[] }) {
                     {status === 'done' ? <CheckIcon /> : c.number.toLocaleString('hi-IN')}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-xl font-medium">{c.title}</span>
+                    <span lang={book.language} className="block text-xl font-medium">{c.title}</span>
                     <span className="block text-lg text-quiet">
                       {t.book.minutes(chapterMinutes(c))}
                       <span aria-hidden="true" className="mx-2">·</span>

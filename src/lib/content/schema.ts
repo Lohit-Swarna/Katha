@@ -33,7 +33,8 @@ export const BookSchema = z.object({
   title: z.string().min(1),
   author: z.string().min(1),
   description: z.string(),
-  language: z.literal("hi"),
+  /** The language the author wrote in, as a language code; book text is never translated. */
+  language: z.string().regex(/^[a-z]{2,3}$/),
   /** Hindi Wikisource base page for import, e.g. the novel's page title. Chapters are "<title>/<n>". */
   wikisourceTitle: z.string().optional(),
   rights: RightsSchema,

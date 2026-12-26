@@ -3,6 +3,8 @@
 @import '@fontsource-variable/anek-devanagari/index.css';
 @import '@fontsource/tiro-devanagari-hindi/devanagari-400.css';
 @import '@fontsource/tiro-devanagari-hindi/latin-400.css';
+/* Telugu menus: Anek Telugu, the same family's Telugu face. */
+@import '@fontsource-variable/anek-telugu/index.css';
 
 /*
  * Prologue's calm tokens, each with a day and a night value, plus one deep accent for the current action
@@ -25,8 +27,8 @@
   --color-on-mint: light-dark(#23501a, #cdeec2);
   --color-dawn: light-dark(#fde2d2, #4a2a1d);
   --color-on-dawn: light-dark(#6d2408, #ffd9c7);
-  --font-ui: 'Anek Devanagari Variable', system-ui, sans-serif;
-  --font-book: 'Tiro Devanagari Hindi', 'Anek Devanagari Variable', Georgia, serif;
+  --font-ui: 'Anek Devanagari Variable', 'Anek Telugu Variable', system-ui, sans-serif;
+  --font-book: 'Tiro Devanagari Hindi', 'Anek Devanagari Variable', 'Anek Telugu Variable', Georgia, serif;
   --shadow-float: 0 1px 2px light-dark(#1616130a, #0006), 0 12px 32px -12px light-dark(#16161324, #000a);
 }
 

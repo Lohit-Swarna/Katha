@@ -14,6 +14,7 @@ export function siteBooks(): SiteBook[] {
       title: book.title,
       author: book.author,
       description: book.description,
+      language: book.language,
       rights: {
         author: book.rights.author,
         authorDeathYear: book.rights.authorDeathYear,

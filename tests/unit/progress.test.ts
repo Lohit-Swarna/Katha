@@ -4,7 +4,7 @@ import { bookFraction, chapterMinutes, chapterStatus, pickContinue, progressKey,
 
 const chapter = (file: string, characters = 1400) => ({ file, number: Number(file), title: `अध्याय ${file}`, characters, audio: null })
 const book = (slug: string, files: string[]): SiteBook => ({
-  slug, title: slug, author: 'लेखक', description: '',
+  slug, title: slug, author: 'लेखक', description: '', language: 'hi',
   rights: { author: 'a', authorDeathYear: 1900, translator: null, source: 's', licence: 'l' },
   chapters: files.map((f) => chapter(f)),
 })

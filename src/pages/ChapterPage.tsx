@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 import { chapterDataPath, type ChapterData, type SiteBook } from '../lib/content/site.ts'
-import { t } from '../strings.ts'
+import { useT } from '../strings.ts'
 import { ChapterView } from './ChapterView.tsx'
 import { Page } from './Layout.tsx'
 import { NotFound } from './NotFound.tsx'
 
 export function ChapterPage({ books, initial }: { books: SiteBook[]; initial: ChapterData | null }) {
+  const t = useT()
   const { slug, chapter } = useParams()
   const book = books.find((b) => b.slug === slug)
   const summary = book?.chapters.find((c) => c.file === chapter)

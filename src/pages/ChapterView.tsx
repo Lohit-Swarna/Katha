@@ -8,7 +8,7 @@ import { getProgress, progressReady, saveProgress } from '../progress-store.ts'
 import { useSettings } from '../settings.ts'
 import { player, positionMs, seekBy, seekTo, usePlayer } from '../player/audio-player.ts'
 import { phoneVoice, useHasHindiVoice } from '../player/phone-voice.ts'
-import { t } from '../strings.ts'
+import { useT } from '../strings.ts'
 
 type Mode = 'audio' | 'phone'
 type Sleep = { kind: 'off' } | { kind: 'minutes'; minutes: number; until: number } | { kind: 'end' }
@@ -18,6 +18,7 @@ const SPEEDS = [0.8, 0.9, 1, 1.15] as const
 interface Props { book: SiteBook; summary: ChapterSummary; data: ChapterData }
 
 export function ChapterView({ book, summary, data }: Props) {
+  const t = useT()
   const paragraphStarts = useMemo(() => {
     const starts: number[] = []
     let n = 0
@@ -194,7 +195,7 @@ export function ChapterView({ book, summary, data }: Props) {
   const loadAudio = useCallback(() => {
     if (!src) return
     player.load(src, { title: `${summary.title} · ${book.title} (elevenlabs.io)`, artist: book.author, album: t.appName })
-  }, [src, summary.title, book.title, book.author])
+  }, [src, summary.title, book.title, book.author, t.appName])
 
   const finishedListening = useRef(() => {})
   const startPhone = useCallback((from: number, speed = rate) => {
@@ -287,8 +288,8 @@ export function ChapterView({ book, summary, data }: Props) {
     <div>
       <header className="mx-auto max-w-2xl">
         <Link to={`/book/${book.slug}/`} className="tap -ml-2 gap-1 pr-3 text-lg text-quiet hover:text-ink"><ChevronLeftIcon />{t.chapter.contents}</Link>
-        <p className="mt-3 text-lg text-quiet">{book.title}<span aria-hidden="true" className="mx-2">·</span>{book.author}</p>
-        <h1 className="mt-1 font-ui text-[2.2rem] leading-tight font-semibold">{summary.title}</h1>
+        <p lang={book.language} className="mt-3 text-lg text-quiet">{book.title}<span aria-hidden="true" className="mx-2">·</span>{book.author}</p>
+        <h1 lang={book.language} className="mt-1 font-ui text-[2.2rem] leading-tight font-semibold">{summary.title}</h1>
       </header>
 
       {companion?.before && (
@@ -301,7 +302,7 @@ export function ChapterView({ book, summary, data }: Props) {
         </aside>
       )}
 
-      <article lang="hi" className="book-text mx-auto mt-8 max-w-2xl">
+      <article lang={book.language} className="book-text mx-auto mt-8 max-w-2xl">
         {data.chapter.paragraphs.map((para, pi) => {
           const start = paragraphStarts[pi]!
           return (

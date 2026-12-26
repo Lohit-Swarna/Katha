@@ -1,10 +1,11 @@
 import type { SiteBook } from '../lib/content/site.ts'
-import { t } from '../strings.ts'
+import { useT } from '../strings.ts'
 import { Page } from './Layout.tsx'
 
 export const SOURCE_URL = 'https://github.com/Lohit-Swarna/katha'
 
 export function About({ books }: { books: SiteBook[] }) {
+  const t = useT()
   const recorded = books.some((b) => b.chapters.some((c) => c.audio))
   return (
     <Page>

@@ -1,13 +1,8 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { Link, NavLink } from 'react-router'
 import { HomeIcon, InfoIcon, SettingsIcon } from '../icons.tsx'
-import { t } from '../strings.ts'
+import { t as hindi, useT } from '../strings.ts'
 
-const items = [
-  { to: '/', label: t.nav.home, Icon: HomeIcon },
-  { to: '/settings/', label: t.nav.settings, Icon: SettingsIcon },
-  { to: '/about/', label: t.nav.about, Icon: InfoIcon },
-] as const
 
 export function Mark() {
   return (
@@ -23,6 +18,16 @@ export function Mark() {
  * a floating bar at the bottom on phones. On a chapter the player takes that bar's place.
  */
 export function Page({ children, player = false }: { children: ReactNode; player?: boolean }) {
+  const t = useT()
+  // Page titles are drawn ahead of time in Hindi; the app's name in them follows her language.
+  useEffect(() => {
+    if (t.appName !== hindi.appName) document.title = document.title.replace(hindi.appName, t.appName)
+  }, [t.appName])
+  const items = [
+    { to: '/', label: t.nav.home, Icon: HomeIcon },
+    { to: '/settings/', label: t.nav.settings, Icon: SettingsIcon },
+    { to: '/about/', label: t.nav.about, Icon: InfoIcon },
+  ] as const
   return (
     <div className="mx-auto max-w-[84rem] lg:grid lg:grid-cols-[15rem_1fr] lg:gap-3 lg:p-3">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-40 focus:button-main">{t.nav.skip}</a>

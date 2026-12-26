@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { forgetProgress } from '../progress-store.ts'
 import { setSetting, textSizes, themes, useSettings, type Settings as S } from '../settings.ts'
-import { t } from '../strings.ts'
+import { languageNames, languages, useT } from '../strings.ts'
 import { Page } from './Layout.tsx'
 
 export function Settings() {
+  const t = useT()
   const s = useSettings()
   const [unsaved, setUnsaved] = useState(false)
   const [forget, setForget] = useState<'idle' | 'ask' | 'done'>('idle')
@@ -17,6 +18,18 @@ export function Settings() {
         {unsaved && <p role="alert" className="mt-4 rounded-[20px] bg-dawn p-4 text-lg text-on-dawn">{t.settings.notSaved}</p>}
 
         <fieldset className="mt-8">
+          <legend className="font-ui text-2xl font-semibold">{t.settings.language}</legend>
+          <div className="mt-3 grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label={t.settings.language}>
+            {languages.map((l) => (
+              <button key={l} type="button" role="radio" lang={l} aria-checked={s.lang === l} className="chip justify-center" onClick={() => change('lang', l)}>
+                {languageNames[l]}
+              </button>
+            ))}
+          </div>
+          <p className="mt-3 text-lg text-quiet">{t.settings.languageNote}</p>
+        </fieldset>
+
+        <fieldset className="mt-10">
           <legend className="font-ui text-2xl font-semibold">{t.settings.textSize}</legend>
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4" role="radiogroup" aria-label={t.settings.textSize}>
             {textSizes.map((n) => (
@@ -25,7 +38,7 @@ export function Settings() {
               </button>
             ))}
           </div>
-          <p lang="hi" className="book-text mt-5 rounded-[24px] bg-soft p-5" data-testid="text-preview">{t.settings.preview}</p>
+          <p className="book-text mt-5 rounded-[24px] bg-soft p-5" data-testid="text-preview">{t.settings.preview}</p>
         </fieldset>
 
         <fieldset className="mt-10">

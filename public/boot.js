@@ -8,6 +8,8 @@
     if (theme === 'light' || theme === 'dark') page.dataset.theme = theme
     var text = localStorage.getItem(prefix + 'text')
     if (text === '1' || text === '2' || text === '3') page.dataset.text = text
+    var lang = localStorage.getItem(prefix + 'lang')
+    if (lang === 'en' || lang === 'te') page.lang = lang
   } catch {
     // Storage can be blocked. The phone's own theme and the normal size still apply.
   }

@@ -1,8 +1,9 @@
 import { Link } from 'react-router'
-import { t } from '../strings.ts'
+import { useT } from '../strings.ts'
 import { Page } from './Layout.tsx'
 
 export function NotFound() {
+  const t = useT()
   return (
     <Page>
       <div className="mx-auto max-w-2xl text-xl leading-relaxed">

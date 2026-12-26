@@ -14,6 +14,8 @@ export interface SiteBook {
   title: string
   author: string
   description: string
+  /** The language the book is written in; its text and titles are marked with it. */
+  language: string
   rights: { author: string; authorDeathYear: number; translator: string | null; source: string; licence: string }
   chapters: ChapterSummary[]
 }

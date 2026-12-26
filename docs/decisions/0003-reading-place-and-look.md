@@ -23,3 +23,10 @@ Date: 26 December 2026
 - Text size in four steps (22, 25, 28, 32px), theme, and the next chapter starting by itself.
 - Kept in localStorage, because boot.js must read theme and size before the page paints.
 - The next chapter starts by itself only when she switches it on. The sleep timer "end of chapter" wins.
+
+## Menu language
+- Settings offers Hindi, English and Telugu for the app's own words (`src/strings.ts`). Hindi is the default
+  and the language of the pages drawn ahead of time; boot.js sets `<html lang>` before the first paint.
+- Books are never translated. Their text, titles and descriptions keep the language the author wrote in,
+  marked with `lang` from book.json (`language` is now any language code, not only "hi").
+- Telugu menus use Anek Telugu, the Telugu face of the same family, self-hosted like the others.

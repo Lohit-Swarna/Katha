@@ -4,12 +4,12 @@ import { ChevronRightIcon, HeadphonesIcon, BookIcon } from '../icons.tsx'
 import type { SiteBook } from '../lib/content/site.ts'
 import { bookFraction, pickContinue } from '../lib/progress/progress.ts'
 import { useProgress } from '../progress-store.ts'
-import { t } from '../strings.ts'
+import { t as hindi, useT, type Strings } from '../strings.ts'
 import { Cover } from './Cover.tsx'
 import { Page } from './Layout.tsx'
 import { ProgressBar } from './Progress.tsx'
 
-function greetingFor(hour: number): string {
+function greetingFor(t: Strings, hour: number): string {
   if (hour >= 5 && hour < 12) return t.greeting.morning
   if (hour >= 12 && hour < 17) return t.greeting.afternoon
   if (hour >= 17 && hour < 21) return t.greeting.evening
@@ -19,8 +19,9 @@ function greetingFor(hour: number): string {
 const noChange = () => () => {}
 
 export function Home({ books }: { books: SiteBook[] }) {
+  const t = useT()
   // The page is drawn ahead of time, so the greeting by time of day is set once it opens on her phone.
-  const greeting = useSyncExternalStore(noChange, () => greetingFor(new Date().getHours()), () => t.greeting.default)
+  const greeting = useSyncExternalStore(noChange, () => greetingFor(t, new Date().getHours()), () => hindi.greeting.default)
   const { records, ready } = useProgress()
   const next = ready ? pickContinue(books, records) : null
   const listening = next?.record?.positionMs != null
@@ -48,8 +49,8 @@ export function Home({ books }: { books: SiteBook[] }) {
                     <span id="continue" className="text-lg text-quiet">
                       {next.firstTime ? t.home.startLabel : next.record ? t.home.continueLabel : t.home.nextLabel}
                     </span>
-                    <span className="mt-0.5 block font-book text-[1.75rem] leading-snug">{next.book.title}</span>
-                    <span className="block text-xl">{next.chapter.title}</span>
+                    <span lang={next.book.language} className="mt-0.5 block font-book text-[1.75rem] leading-snug">{next.book.title}</span>
+                    <span lang={next.book.language} className="block text-xl">{next.chapter.title}</span>
                     {next.record && <ProgressBar fraction={next.record.fraction} className="mt-3 max-w-xs" />}
                     <span className="button-main mt-4 w-full px-4 whitespace-nowrap sm:w-auto sm:self-start sm:px-7">
                       {listening ? <HeadphonesIcon /> : <BookIcon />}
@@ -73,7 +74,7 @@ export function Home({ books }: { books: SiteBook[] }) {
                         <Cover book={b} className="w-full rounded-[16px] shadow-float transition-transform duration-200 group-hover:-translate-y-0.5" />
                         <span className="mt-3 flex items-center justify-between gap-2 px-1">
                           <span className="min-w-0">
-                            <span className="block truncate font-book text-2xl">{b.title}</span>
+                            <span lang={b.language} className="block truncate font-book text-2xl">{b.title}</span>
                             <span className="block truncate text-lg text-quiet">{b.author}<span aria-hidden="true" className="mx-2">·</span>{t.home.chapterCount(b.chapters.length)}</span>
                           </span>
                           <ChevronRightIcon />
