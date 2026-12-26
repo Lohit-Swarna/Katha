@@ -32,7 +32,7 @@ test('an unknown address shows a page in Hindi that leads home', async ({ page }
   const res = await page.goto('./no-such-page/')
   expect(res?.status()).toBe(404)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('यह पन्ना नहीं मिला')
-  await page.getByRole('link', { name: 'घर' }).click()
+  await page.locator('#main').getByRole('link', { name: 'घर' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toContainText('माँ')
   w.check()
 })
