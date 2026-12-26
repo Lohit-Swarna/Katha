@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+/* Self-hosted fonts. Anek is the weight-only variable font, as in Prologue (258 KB, fetched only for Devanagari). */
+@import '@fontsource-variable/anek-devanagari/index.css';
+@import '@fontsource/tiro-devanagari-hindi/devanagari-400.css';
+@import '@fontsource/tiro-devanagari-hindi/latin-400.css';
+
+/* Colour tokens, once, with a light and a night value. Paper, ink and one deep accent. */
+:root {
+  color-scheme: light dark;
+  --canvas: #f7f3ea;
+  --sheet: #fffdf8;
+  --soft: #efe8da;
+  --ink: #1b1916;
+  --quiet: #4f4a42;
+  --line: #d9cfbd;
+  --accent: #7a2131;
+  --on-accent: #ffffff;
+  --mark: #f2dfb3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #17140f;
+    --sheet: #211d17;
+    --soft: #2c261e;
+    --ink: #ece2d0;
+    --quiet: #c2b6a2;
+    --line: #3d362b;
+    --accent: #e6b26c;
+    --on-accent: #17140f;
+    --mark: #4a3a22;
+  }
+}
+
+@theme {
+  --color-canvas: var(--canvas);
+  --color-sheet: var(--sheet);
+  --color-soft: var(--soft);
+  --color-ink: var(--ink);
+  --color-quiet: var(--quiet);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-mark: var(--mark);
+  --font-book: 'Tiro Devanagari Hindi', serif;
+  --font-ui: 'Anek Devanagari Variable', system-ui, sans-serif;
+  --text-book: 22px;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
+}
+
+html {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 20px; /* nothing smaller than 18px anywhere */
+  -webkit-text-size-adjust: 100%;
+}
+body { margin: 0; }
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-accent px-6 text-xl font-semibold text-on-accent;
+  }
+  .btn-quiet {
+    @apply inline-flex min-h-14 items-center justify-center gap-2 rounded-full border-2 border-line bg-sheet px-6 text-xl text-ink;
+  }
+  .ctrl {
+    @apply flex min-h-16 min-w-16 flex-col items-center justify-center rounded-2xl px-2 text-lg leading-tight text-ink;
+  }
+  .play {
+    @apply flex size-[72px] shrink-0 items-center justify-center rounded-full bg-accent text-on-accent;
+  }
+  .chip {
+    @apply inline-flex min-h-14 items-center rounded-full border-2 border-line bg-sheet px-5 text-xl text-ink;
+  }
+  .chip[aria-pressed='true'] {
+    @apply border-accent bg-accent text-on-accent;
+  }
+  .sheet {
+    @apply mx-auto mt-auto mb-0 w-full max-w-2xl rounded-t-[28px] bg-sheet text-ink;
+  }
+  .sheet::backdrop { background: rgb(0 0 0 / 0.4); }
+}
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

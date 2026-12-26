@@ -1,0 +1,15 @@
+import { Link } from 'react-router'
+import { t } from '../strings.ts'
+import { Page } from './Layout.tsx'
+
+export function NotFound() {
+  return (
+    <Page>
+      <div className="mx-auto max-w-2xl px-5 pt-6 text-xl leading-relaxed">
+        <h1 className="font-ui text-3xl font-semibold">{t.notFound.title}</h1>
+        <p className="mt-3">{t.notFound.body}</p>
+        <Link to="/" className="btn-primary mt-6">{t.nav.home}</Link>
+      </div>
+    </Page>
+  )
+}
