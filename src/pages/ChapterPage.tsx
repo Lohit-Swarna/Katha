@@ -28,10 +28,10 @@ export function ChapterPage({ books, initial }: { books: SiteBook[]; initial: Ch
   if (!book || !summary) return <NotFound />
   if (!data || data.slug !== slug || data.file !== chapter) {
     return (
-      <Page>
-        <p className="mx-auto max-w-2xl px-5 pt-10 text-xl" role={failed ? 'alert' : 'status'}>{failed ? t.chapter.audioError : summary.title}</p>
+      <Page player>
+        <p className="mx-auto max-w-2xl pt-10 text-xl" role={failed ? 'alert' : 'status'}>{failed ? t.chapter.audioError : summary.title}</p>
       </Page>
     )
   }
-  return <ChapterView key={`${slug}/${chapter}`} book={book} summary={summary} data={data} />
+  return <Page player><ChapterView key={`${slug}/${chapter}`} book={book} summary={summary} data={data} /></Page>
 }

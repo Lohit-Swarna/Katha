@@ -23,7 +23,7 @@ export function render(page: string, chapter: ChapterData | null) {
   const m = /^book\/([^/]+)\/(?:(\d+)\/)?$/.exec(page)
   const book = m ? books.find((b) => b.slug === m[1]) : undefined
   const ch = m?.[2] ? book?.chapters.find((c) => c.file === m[2]) : undefined
-  const title = page === '' ? t.appName : page === 'about/' ? `${t.about.title} · ${t.appName}` : ch && book ? `${ch.title} · ${book.title} · ${t.appName}` : book ? `${book.title} · ${t.appName}` : t.appName
+  const title = page === '' ? t.appName : page === 'about/' ? `${t.about.title} · ${t.appName}` : page === 'settings/' ? `${t.settings.title} · ${t.appName}` : ch && book ? `${ch.title} · ${book.title} · ${t.appName}` : book ? `${book.title} · ${t.appName}` : t.appName
   return { html, title }
 }
 
