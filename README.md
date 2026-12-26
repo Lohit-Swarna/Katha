@@ -3,7 +3,8 @@
 A free web app where Maa reads real books chapter by chapter, or listens to them narrated, in Hindi.
 It is a family project: no ads, payments, accounts, tracking or AI at runtime. Anyone with the link can use it.
 
-**Live:** https://lohit-swarna.github.io/katha/ (staging: https://lohit-swarna.github.io/katha/staging/)
+**Live:** https://lohit-swarna.github.io/Katha/ (staging: https://lohit-swarna.github.io/Katha/staging/).
+GitHub Pages addresses follow the repository's name, capital letters included, and the deploy works this out by itself.
 
 **Works now (phase 1):** the Chapter screen (text with the current sentence highlighted, tap a sentence to play
 from there, the page follows the voice with "अभी की पंक्ति पर लौटें", a bottom player with 15-second skips, speed

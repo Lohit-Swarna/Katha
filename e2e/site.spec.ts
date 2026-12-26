@@ -15,14 +15,14 @@ test('home loads with its styles and fonts, and no errors', async ({ page }) => 
   w.check()
 })
 
-test('an inner page works when opened directly and refreshed', async ({ page }) => {
+test('an inner page works when opened directly and refreshed', async ({ page, baseURL }) => {
   const w = watch(page)
   await page.goto('./about/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('इस ऐप के बारे में')
   await page.reload()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('इस ऐप के बारे में')
   await page.getByRole('link', { name: 'कथा' }).click()
-  await expect(page).toHaveURL(/\/katha\/$/)
+  await expect(page).toHaveURL(baseURL ?? '')
   await fitsWidth(page)
   w.check()
 })
