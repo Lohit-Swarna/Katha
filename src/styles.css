@@ -1,87 +1,84 @@
 @import 'tailwindcss';
-/* Self-hosted fonts. Anek is the weight-only variable font, as in Prologue (258 KB, fetched only for Devanagari). */
+/* Self-hosted fonts: Anek Devanagari for the interface (weight-only, as in Prologue), Tiro Devanagari Hindi for books. */
 @import '@fontsource-variable/anek-devanagari/index.css';
 @import '@fontsource/tiro-devanagari-hindi/devanagari-400.css';
 @import '@fontsource/tiro-devanagari-hindi/latin-400.css';
 
-/* Colour tokens, once, with a light and a night value. Paper, ink and one deep accent. */
-:root {
-  color-scheme: light dark;
-  --canvas: #f7f3ea;
-  --sheet: #fffdf8;
-  --soft: #efe8da;
-  --ink: #1b1916;
-  --quiet: #4f4a42;
-  --line: #d9cfbd;
-  --accent: #7a2131;
-  --on-accent: #ffffff;
-  --mark: #f2dfb3;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --canvas: #17140f;
-    --sheet: #211d17;
-    --soft: #2c261e;
-    --ink: #ece2d0;
-    --quiet: #c2b6a2;
-    --line: #3d362b;
-    --accent: #e6b26c;
-    --on-accent: #17140f;
-    --mark: #4a3a22;
-  }
-}
-
+/*
+ * Prologue's calm tokens, each with a day and a night value, plus one deep accent for the current action
+ * and a soft mark for the sentence being read. Night is dark and warm, with softened text for reading.
+ */
 @theme {
-  --color-canvas: var(--canvas);
-  --color-sheet: var(--sheet);
-  --color-soft: var(--soft);
-  --color-ink: var(--ink);
-  --color-quiet: var(--quiet);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
-  --color-mark: var(--mark);
-  --font-book: 'Tiro Devanagari Hindi', serif;
+  --color-*: initial;
+  --color-canvas: light-dark(#f1f1ee, #0c0c0b);
+  --color-sheet: light-dark(#ffffff, #171716);
+  --color-soft: light-dark(#f5f5f2, #222220);
+  --color-ink: light-dark(#161613, #f4f3ee);
+  --color-page: light-dark(#1d1b17, #e6e1d5);
+  --color-quiet: light-dark(#5f5e58, #aeaca3);
+  --color-line: light-dark(#e3e2dc, #33322f);
+  --color-field: light-dark(#8b8a83, #77756d);
+  --color-accent: light-dark(#7c2d3a, #f1c5a8);
+  --color-on-accent: light-dark(#ffffff, #2a1410);
+  --color-mark: light-dark(#fbe6c2, #3d2e1e);
+  --color-mint: light-dark(#dff3d8, #24401f);
+  --color-on-mint: light-dark(#23501a, #cdeec2);
+  --color-dawn: light-dark(#fde2d2, #4a2a1d);
+  --color-on-dawn: light-dark(#6d2408, #ffd9c7);
   --font-ui: 'Anek Devanagari Variable', system-ui, sans-serif;
-  --text-book: 22px;
-  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
+  --font-book: 'Tiro Devanagari Hindi', 'Anek Devanagari Variable', Georgia, serif;
+  --shadow-float: 0 1px 2px light-dark(#1616130a, #0006), 0 12px 32px -12px light-dark(#16161324, #000a);
 }
 
-html {
-  background: var(--canvas);
-  color: var(--ink);
-  font-family: var(--font-ui);
-  font-size: 20px; /* nothing smaller than 18px anywhere */
-  -webkit-text-size-adjust: 100%;
-}
-body { margin: 0; }
-
-@layer components {
-  .btn-primary {
-    @apply inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-accent px-6 text-xl font-semibold text-on-accent;
-  }
-  .btn-quiet {
-    @apply inline-flex min-h-14 items-center justify-center gap-2 rounded-full border-2 border-line bg-sheet px-6 text-xl text-ink;
-  }
-  .ctrl {
-    @apply flex min-h-16 min-w-16 flex-col items-center justify-center rounded-2xl px-2 text-lg leading-tight text-ink;
-  }
-  .play {
-    @apply flex size-[72px] shrink-0 items-center justify-center rounded-full bg-accent text-on-accent;
-  }
-  .chip {
-    @apply inline-flex min-h-14 items-center rounded-full border-2 border-line bg-sheet px-5 text-xl text-ink;
-  }
-  .chip[aria-pressed='true'] {
-    @apply border-accent bg-accent text-on-accent;
-  }
-  .sheet {
-    @apply mx-auto mt-auto mb-0 w-full max-w-2xl rounded-t-[28px] bg-sheet text-ink;
-  }
-  .sheet::backdrop { background: rgb(0 0 0 / 0.4); }
+@layer base {
+  :root { color-scheme: light dark; --book-size: 22px; }
+  :root[data-theme='light'] { color-scheme: light; }
+  :root[data-theme='dark'] { color-scheme: dark; }
+  /* Text size, set before the first paint by boot.js and in Settings. Nothing is ever under 18px. */
+  :root[data-text='1'] { --book-size: 25px; }
+  :root[data-text='2'] { --book-size: 28px; }
+  :root[data-text='3'] { --book-size: 32px; }
+  html { font-size: 20px; -webkit-text-size-adjust: 100%; @apply bg-canvas; }
+  body { @apply bg-canvas font-ui text-ink antialiased; margin: 0; line-height: 1.5; }
+  h1, h2 { @apply font-book font-normal text-balance; }
+  button, summary, label, [data-sid] { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
 }
 
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@utility tap { @apply inline-flex min-h-14 min-w-14 items-center; }
+@utility link { @apply tap text-lg underline decoration-line decoration-2 underline-offset-4 hover:decoration-ink; }
+@utility panel { @apply rounded-[28px] bg-sheet shadow-float; }
+@utility button {
+  @apply tap justify-center gap-2 rounded-full border border-line bg-sheet px-6 text-xl font-medium text-ink transition-colors duration-150 hover:border-field;
+}
+@utility button-main {
+  @apply tap justify-center gap-2 rounded-full bg-accent px-7 text-xl font-semibold text-on-accent transition-opacity duration-150 hover:opacity-90;
+}
+@utility chip {
+  @apply inline-flex min-h-14 shrink-0 items-center gap-2 rounded-full border border-line bg-sheet px-5 text-xl text-ink transition-colors duration-150 hover:border-field
+    aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent aria-checked:border-accent aria-checked:bg-accent aria-checked:text-on-accent;
+}
+@utility tag { @apply inline-flex items-center rounded-full px-3 py-0.5 text-lg; }
+@utility book-text { font-size: var(--book-size); line-height: 1.8; @apply font-book text-page; }
+
+/* Player controls. */
+.ctrl { @apply flex min-h-16 min-w-16 flex-col items-center justify-center gap-0.5 rounded-2xl px-2 text-lg leading-tight text-ink transition-colors duration-150 hover:bg-soft; }
+.play { @apply flex size-[72px] shrink-0 items-center justify-center rounded-full bg-accent text-on-accent shadow-float transition-transform duration-150 active:scale-95; }
+.sheet { @apply mx-auto mt-auto mb-0 w-full max-w-2xl rounded-t-[28px] bg-sheet text-ink; }
+.sheet::backdrop { background: rgb(0 0 0 / 0.45); }
+
+/* Covers: one tint per book, from classes, because the content security policy forbids inline styles. */
+.hue-0 { --hue: 18; }
+.hue-1 { --hue: 48; }
+.hue-2 { --hue: 120; }
+.hue-3 { --hue: 165; }
+.hue-4 { --hue: 205; }
+.hue-5 { --hue: 260; }
+.hue-6 { --hue: 330; }
+.cover-bg { fill: light-dark(oklch(0.93 0.045 var(--hue)), oklch(0.3 0.05 var(--hue))); }
+.cover-art { stroke: light-dark(oklch(0.55 0.11 var(--hue)), oklch(0.72 0.09 var(--hue))); fill: none; }
+.cover-dot { fill: light-dark(oklch(0.55 0.11 var(--hue)), oklch(0.72 0.09 var(--hue))); }
+.cover-ink { fill: light-dark(oklch(0.25 0.06 var(--hue)), oklch(0.95 0.02 var(--hue))); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
