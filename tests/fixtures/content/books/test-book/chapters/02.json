@@ -1,0 +1,30 @@
+{
+  "number": 2,
+  "title": "दूसरा अध्याय",
+  "source": "tests",
+  "paragraphs": [
+    {
+      "id": "p001",
+      "sentences": [
+        {
+          "id": "s0001",
+          "text": "यह दूसरा अध्याय है।"
+        },
+        {
+          "id": "s0002",
+          "text": "इसकी कोई आवाज़ रिकॉर्ड नहीं है।"
+        }
+      ]
+    }
+  ],
+  "nextIds": {
+    "sentence": 3,
+    "paragraph": 2
+  },
+  "companion": {
+    "approved": false,
+    "before": "यह अभी स्वीकृत नहीं है।",
+    "after": "स्वीकृत नहीं।",
+    "question": "स्वीकृत नहीं?"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "test-book",
+  "title": "परीक्षा की किताब",
+  "author": "परीक्षक",
+  "description": "केवल जाँच के लिए लिखे गए वाक्य। यह कोई असली किताब नहीं है।",
+  "language": "hi",
+  "rights": {
+    "author": "Katha test fixture",
+    "authorDeathYear": 2000,
+    "translator": null,
+    "translatorDeathYear": null,
+    "source": "Written for the tests in this repository",
+    "licence": "AGPL-3.0-only, with the code",
+    "rightsChecked": true
+  },
+  "voice": { "voiceId": "test-voice", "name": "Test", "modelId": "eleven_v4", "settings": {} },
+  "chapters": ["01", "02"]
+}
