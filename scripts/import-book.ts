@@ -1,4 +1,4 @@
-// pnpm import-book <book> --chapter N (--file <path.txt> | --wikisource) [--title "<title>"]
+// pnpm import-book <book> --chapter N (--file <path.txt> | --wikisource) [--title "<title>"] [--source "<where the file came from>"]
 // Imports a chapter's text from a file you supply or from Hindi Wikisource. Never writes text from memory.
 // Cleans only page numbers, running headers and broken line breaks; wording fixes come from corrections.json
 // and are logged in corrections.md for review. Sentence IDs stay stable when a chapter is imported again.
@@ -43,7 +43,7 @@ async function main() {
   const file = opt('--file')
   if (file) {
     paragraphs = cleanPlainText(fs.readFileSync(file, 'utf8'), [book.title])
-    source = `file: ${path.basename(file)}`
+    source = opt('--source') ?? `file: ${path.basename(file)}`
   } else if (args.includes('--wikisource')) {
     if (!book.wikisourceTitle) throw new Error('book.json has no wikisourceTitle.')
     const page = `${book.wikisourceTitle}/${toDevanagariDigits(n)}`

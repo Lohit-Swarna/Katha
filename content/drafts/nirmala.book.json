@@ -2,7 +2,7 @@
   "slug": "nirmala",
   "title": "निर्मला",
   "author": "प्रेमचंद",
-  "description": "",
+  "description": "पिता की अचानक मौत के बाद पन्द्रह साल की निर्मला का ब्याह कहाँ होगा? दहेज, घर-गृहस्थी और औरत की बेबसी पर प्रेमचंद का उपन्यास।",
   "language": "hi",
   "wikisourceTitle": "निर्मला",
   "rights": {
@@ -10,11 +10,16 @@
     "authorDeathYear": 1936,
     "translator": null,
     "translatorDeathYear": null,
-    "source": "Hindi Wikisource, https://hi.wikisource.org/wiki/निर्मला (edition of the scanned book not yet checked)",
+    "source": "Hindi Wikisource (text under CC BY-SA 4.0), https://hi.wikisource.org/wiki/निर्मला, proofread from the scan निर्मला.djvu, published by 'चाँद' कार्यालय, इलाहाबाद",
     "licence": "Public domain in India (author died 1936; Copyright Act 1957 s.22: 60 years from the next calendar year, ended 1 Jan 1997)",
-    "notes": "Draft. The owner checks the rights and the edition, then sets rightsChecked to true.",
+    "notes": "Wikisource offers its transcription under CC BY-SA 4.0; the novel itself is public domain in India. Chapters 1 to 3 copied word for word from the proofread pages on 26 Dec 2026; suspected scanning errors are listed in corrections.md and are not applied. The owner checks the rights and the edition, then sets rightsChecked to true.",
     "rightsChecked": false
   },
-  "voice": { "voiceId": "", "name": "", "modelId": "eleven_v4", "settings": {} },
+  "voice": {
+    "voiceId": "",
+    "name": "",
+    "modelId": "eleven_v4",
+    "settings": {}
+  },
   "chapters": []
 }
