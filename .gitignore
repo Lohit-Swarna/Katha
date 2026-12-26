@@ -1,0 +1,30 @@
+node_modules/
+dist/
+.ssr/
+site/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+
+# Secrets. The ElevenLabs key lives only in .env.local on the owner's computer.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Paid narration cache: raw audio pieces and timings from ElevenLabs.
+# Back this folder up on your computer. Deleting it means paying again.
+.cache/
+*.raw
+*.wav
+*.part
+samples/
+
+# Personal recordings (messages for Maa) never go into this public repository.
+note.mp3
+**/note.mp3
+notes/
+personal/
+.e2e-content/
