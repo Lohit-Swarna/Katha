@@ -12,6 +12,9 @@ export function watch(page: Page, allow404: string[] = []) {
 }
 
 export async function accessible(page: Page) {
+  // Colours fade for 150ms after a theme change; check the settled colours, not the fade.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.waitForTimeout(200)
   const results = await new AxeBuilder({ page }).analyze()
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([])
 }
